@@ -1,0 +1,133 @@
+:root {
+  --fundo: #f3f5f4;
+  --cartao: #ffffff;
+  --texto: #14201b;
+  --suave: #5d6b65;
+  --linha: #dfe5e2;
+  --verde: #0f7a57;
+  --verde-forte: #0b5e43;
+  --amarelo: #b7791f;
+  --amarelo-fundo: #fdf6e7;
+  --raio: 16px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0e1311;
+    --cartao: #171e1b;
+    --texto: #e9efec;
+    --suave: #9aa8a2;
+    --linha: #26302c;
+    --verde: #2fbf8a;
+    --verde-forte: #23a174;
+    --amarelo: #e3b04b;
+    --amarelo-fundo: #2a2416;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.topo { display: flex; gap: 12px; align-items: center; padding: 4px 2px; }
+.topo img { border-radius: 9px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 10px; color: var(--suave); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.sub { margin: 0; color: var(--suave); font-size: 14px; }
+
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px; }
+
+.paradas { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.parada { position: relative; display: flex; gap: 8px; align-items: center; }
+.marca {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--verde); color: #fff;
+}
+.parada.meio .marca { background: var(--suave); }
+.parada input { flex: 1; min-width: 0; }
+.parada .tirar { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: var(--suave); font-size: 20px; }
+.sugestoes {
+  position: absolute; z-index: 1000; left: 36px; right: 0; top: calc(100% + 4px);
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14); margin: 0; padding: 4px; list-style: none;
+}
+.sugestoes li button {
+  width: 100%; text-align: left; border: 0; background: transparent; color: var(--texto);
+  padding: 10px; border-radius: 8px; font: inherit; display: flex; flex-direction: column;
+}
+.sugestoes li button small { color: var(--suave); }
+.sugestoes li button:hover, .sugestoes li button:focus { background: var(--fundo); outline: none; }
+
+input {
+  font: inherit; font-size: 16px; color: var(--texto); background: var(--fundo);
+  border: 1px solid var(--linha); border-radius: 12px; padding: 11px 12px; width: 100%;
+}
+input:focus { outline: 2px solid var(--verde); outline-offset: 0; border-color: transparent; }
+.parada.ok input { border-color: var(--verde); }
+
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--suave); }
+.check { display: flex; gap: 10px; align-items: center; cursor: pointer; margin-top: 4px; }
+.check input { width: 20px; height: 20px; accent-color: var(--verde); }
+
+.btn {
+  font: inherit; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--linha);
+  background: var(--cartao); color: var(--texto); cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+}
+.btn-leve { font-size: 15px; }
+.btn-principal {
+  background: var(--verde); color: #fff; border: 0; font-weight: 700; font-size: 18px; min-height: 54px;
+}
+.btn-principal:active { background: var(--verde-forte); }
+.btn[disabled] { opacity: .6; }
+.linha-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.status { margin: -4px 2px 0; min-height: 1.2em; color: var(--suave); font-size: 14px; }
+.status.erro { color: #c0392b; }
+
+.resultado { display: flex; flex-direction: column; gap: 14px; }
+.resultado[hidden] { display: none; }
+.numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.num { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.num small { color: var(--suave); font-size: 13px; }
+.num b { font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.num.total { grid-column: 1 / -1; border-color: var(--verde); }
+.num.total b { font-size: 32px; color: var(--verde); }
+
+.mapa { height: 280px; border-radius: var(--raio); border: 1px solid var(--linha); overflow: hidden; }
+
+.trecho { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 12px 14px; }
+.trecho-topo { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.trecho-topo b { font-size: 16px; }
+.trecho-topo span { color: var(--suave); font-size: 14px; }
+.praca { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linha); }
+.praca:first-of-type { margin-top: 8px; }
+.praca .info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.praca .info small { color: var(--suave); }
+.praca .valor { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.praca.duvida { background: var(--amarelo-fundo); margin: 0 -14px; padding: 10px 14px; }
+.praca.duvida .motivo { color: var(--amarelo); font-size: 13px; }
+.chip { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--linha); color: var(--suave); margin-right: 4px; }
+.vazio { color: var(--suave); margin: 8px 0 0; }
+
+.rodape { color: var(--suave); font-size: 12px; line-height: 1.55; padding: 0 2px; }
+.rodape a { color: inherit; }
+
+@media (min-width: 560px) {
+  .numeros { grid-template-columns: 1fr 1fr 1fr; }
+  .num.total { grid-column: auto; }
+  .mapa { height: 340px; }
+}

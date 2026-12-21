@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bora de Carro</title>
+  <meta name="description" content="Quanto custa a viagem de carro: pedágio e combustível em reais." />
+  <meta name="theme-color" content="#0f7a57" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bora de Carro" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" href="icone-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <img src="icone-180.png" alt="" width="36" height="36" />
+      <div>
+        <h1>Bora de Carro</h1>
+        <p class="sub">Pedágio e combustível da viagem, em reais</p>
+      </div>
+    </header>
+
+    <section class="cartao" aria-labelledby="t-rota">
+      <h2 id="t-rota">Rota</h2>
+      <ol id="paradas" class="paradas"></ol>
+      <div class="linha-acoes">
+        <button type="button" class="btn btn-leve" id="add-parada">+ Parada no caminho</button>
+        <button type="button" class="btn btn-leve" id="inverter" title="Trocar origem e destino">⇅ Inverter</button>
+      </div>
+      <label class="check"><input type="checkbox" id="volta" /> <span>Ida e volta</span></label>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-carro">
+      <h2 id="t-carro">Carro</h2>
+      <div class="duas">
+        <label class="campo"><span>Consumo (km/l)</span>
+          <input id="consumo" inputmode="decimal" autocomplete="off" placeholder="km por litro do seu carro" /></label>
+        <label class="campo"><span>Preço do litro (R$)</span>
+          <input id="preco" inputmode="decimal" autocomplete="off" placeholder="R$ por litro" /></label>
+      </div>
+    </section>
+
+    <button type="button" class="btn btn-principal" id="calcular">Calcular</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="resultado" class="resultado" hidden>
+      <div class="numeros">
+        <div class="num"><small>Pedágio</small><b id="r-pedagio">—</b><small id="r-pracas"></small></div>
+        <div class="num"><small>Combustível</small><b id="r-comb">—</b><small id="r-litros"></small></div>
+        <div class="num total"><small>Total da estrada</small><b id="r-total">—</b><small id="r-km"></small></div>
+      </div>
+      <div id="mapa" class="mapa" aria-label="Mapa da rota"></div>
+      <div class="linha-acoes">
+        <button type="button" class="btn btn-leve" id="compartilhar">Compartilhar rota</button>
+        <a class="btn btn-leve" id="gmaps" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="btn btn-leve" href="https://qualp.com.br/" target="_blank" rel="noopener">Conferir no QualP</a>
+      </div>
+      <div id="trechos"></div>
+    </section>
+
+    <footer class="rodape" id="rodape">
+      Pedágio de carro (categoria 1) pela base aberta
+      <a href="https://github.com/Fiscotrans/RotaFrete-Pedagios" target="_blank" rel="noopener">RotaFrete</a>,
+      com praças do Sem Parar (CC BY 4.0) e © colaboradores do
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL).
+      Rotas: OSRM. Busca de lugares: Photon (komoot).
+      Estrada sem praça listada pode ter pedágio mesmo assim.
+      Combustível = km ÷ consumo × preço do litro que você informou.
+      <span id="base-info"></span>
+    </footer>
+  </main>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
